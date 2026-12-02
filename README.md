@@ -25,6 +25,13 @@ A smart classroom dashboard and ESP32 controller for fingerprint access, automat
 The dashboard remains available in demo mode if MySQL is temporarily unavailable.
 The student directory is visible on the dashboard, and student enrollment and removal are available without a password.
 
+## Deploy to Render (demo mode)
+The root `render.yaml` configures a free Node.js web service. To deploy it, push this project to a GitHub repository, then in the Render dashboard choose **New > Blueprint** and connect that repository. Render will build with `npm ci` and start the app with `npm start`.
+
+This setup does not provision MySQL. The app runs in demo mode and keeps registrations and attendance in memory, so that data is lost when the service restarts or redeploys. For persistent data, configure a reachable MySQL database and set `DB_HOST`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME` in the Render service's environment settings. Do not commit `.env` or database credentials.
+
+After deployment, set `SERVER_BASE_URL` in the ESP32 sketch to the service's public HTTPS URL and upload the firmware. The ESP32 must have internet access to reach Render.
+
 ## ESP32 firmware
 Open `hardware\esp32-mfrc522\esp32-mfrc522.ino` in Arduino IDE and install these libraries:
 - Adafruit Fingerprint Sensor Library
