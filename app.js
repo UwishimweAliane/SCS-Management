@@ -165,7 +165,7 @@ async function loadStudents() {
   }
 }
 async function waitForEnrollment(jobId) {
-  const deadline = Date.now() + 7000;
+  const deadline = Date.now() + 65000;
   while (Date.now() < deadline) {
     const job = await api(`/enrollment/${encodeURIComponent(jobId)}`);
     if (job.status === 'complete') return job;
