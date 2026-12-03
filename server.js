@@ -9,6 +9,16 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
+app.get("/app.js", (req, res, next) => {
+  res.sendFile(path.join(__dirname, "app.js"), error => {
+    if (error) next(error);
+  });
+});
+app.get("/style.css", (req, res, next) => {
+  res.sendFile(path.join(__dirname, "style.css"), error => {
+    if (error) next(error);
+  });
+});
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST || "localhost",
@@ -395,7 +405,12 @@ app.get("/api/events", (req, res) => res.json(events));
 
 app.get("*", (req, res, next) => {
   if (req.path.startsWith("/api/")) return next();
-  res.sendFile(path.join(__dirname, "public", "index.html"));
+  const publicIndex = path.join(__dirname, "public", "index.html");
+  res.sendFile(publicIndex, error => {
+    if (!error) return;
+    if (error.code !== "ENOENT") return next(error);
+    res.sendFile(path.join(__dirname, "index.html"), next);
+  });
 });
 
 const port = process.env.PORT || 3000;
